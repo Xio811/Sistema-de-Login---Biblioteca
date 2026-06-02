@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 30%, #1f1620 0%, #15101a 70%, #0f0b12 100%);
+      padding: 20px;
+    }
+
+    .login-card {
+      background: rgba(30, 24, 32, 0.92);
+      width: 100%;
+      max-width: 380px;
+      padding: 40px 32px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 105, 170, 0.35);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 14px rgba(255, 105, 170, 0.18);
+    }
+
+    .login-card h2 {
+      text-align: center;
+      color: #ff9ec9;
+      margin-bottom: 6px;
+      font-size: 1.7rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      text-shadow: 0 0 8px rgba(255, 105, 170, 0.45);
+    }
+
+    .login-card .subtitle {
+      text-align: center;
+      color: #9a8a93;
+      font-size: 0.85rem;
+      margin-bottom: 28px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 6px;
+      color: #d99cbf;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 105, 170, 0.25);
+      border-radius: 8px;
+      color: #f3e3ec;
+      font-size: 0.95rem;
+      transition: box-shadow 0.2s, border-color 0.2s;
+    }
+
+    .form-group input::placeholder {
+      color: #7d6c76;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: #ff79b0;
+      box-shadow: 0 0 0 3px rgba(255, 105, 170, 0.18);
+    }
+
+    .btn-login {
+      width: 100%;
+      padding: 12px;
+      margin-top: 8px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #ff79b0 0%, #d44d8a 100%);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: opacity 0.2s, box-shadow 0.2s, transform 0.1s;
+    }
+
+    .btn-login:hover {
+      opacity: 0.93;
+      box-shadow: 0 0 12px rgba(255, 105, 170, 0.4);
+    }
+
+    .btn-login:active {
+      transform: scale(0.99);
+    }
+
+    #mensaje {
+      margin-top: 18px;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      text-align: center;
+      display: none;
+    }
+
+    #mensaje.exito {
+      display: block;
+      background: rgba(80, 200, 130, 0.12);
+      color: #8ce0ab;
+      border: 1px solid rgba(80, 200, 130, 0.4);
+    }
+
+    #mensaje.error {
+      display: block;
+      background: rgba(255, 105, 170, 0.1);
+      color: #ff9ec9;
+      border: 1px solid rgba(255, 105, 170, 0.4);
+    }
+  </style>
+</head>
+<body>
+  <div class="login-card">
+    <h2>Iniciar sesión</h2>
+    <p class="subtitle">Sistema de Login - Biblioteca</p>
+
+    <form id="loginForm">
+      <div class="form-group">
+        <label for="usuario">Usuario</label>
+        <input type="text" id="usuario" name="usuario" placeholder="Ingresa tu usuario" required>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Contraseña</label>
+        <input type="password" id="password" name="password" placeholder="Ingresa tu contraseña" required>
+      </div>
+
+      <button type="submit" class="btn-login">Ingresar</button>
+    </form>
+
+    <div id="mensaje"></div>
+  </div>
+
+  <script>
+    const form = document.getElementById('loginForm');
+    const mensaje = document.getElementById('mensaje');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const usuario = document.getElementById('usuario').value.trim();
+      const password = document.getElementById('password').value.trim();
+
+      const response = await fetch('/api/login', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ usuario, password })
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        mensaje.className = 'exito';
+        mensaje.textContent = '¡Login exitoso!';
+        alert('Login exitoso!');
+      } else {
+        mensaje.className = 'error';
+        mensaje.textContent = data.message;
+        alert(data.message);
+      }
+    });
+  </script>
+</body>
+</html>
